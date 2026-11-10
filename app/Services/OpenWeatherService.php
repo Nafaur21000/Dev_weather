@@ -24,6 +24,7 @@ class OpenWeatherService
         $cleanCity = strtolower(trim($city));
         $cacheKey = 'weather_current_' . $cleanCity;
 
+        
         return Cache::remember($cacheKey, now()->addMinutes(30), function () use ($cleanCity) {
             $response = Http::get("{$this->baseUrl}/data/2.5/weather", [
                 'q' => $cleanCity,
@@ -41,8 +42,7 @@ class OpenWeatherService
     /**
      * Get 5-day weather forecast for a given city name.
      *
-     * @param string $city
-     * @return array|null
+
      */
     public function getWeatherForecast(string $city): ?array
     {
@@ -64,5 +64,31 @@ class OpenWeatherService
             return null;
         });
     }   
+    /**
+     * Get geographic coordinates (lat, lon) for a given city name.
+     */
+    public function getCoordinatesCity(string $city): ?array 
+    {
+        $cleanCity = strtolower(trim($city));
+        $cacheKey = 'geo_coordinates_' . $cleanCity;
+
+        return Cache::remember($cacheKey, now()->addMinutes(30), function () use ($cleanCity) {
+            $response = Http::get("{$this->baseUrl}/geo/1.0/direct", [
+                    'q'     => $cleanCity,
+                    'limit' => 1,
+                    'appid' => $this->apiKey,
+                ]);
+
+            if ($response->successful()) {
+                $data = $response->json();
+
+                return !empty($data) ? $data[0] : null;
+            }
+
+            return null;
+        });    
+    }
+        
+
 }
 

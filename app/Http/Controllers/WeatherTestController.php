@@ -16,11 +16,13 @@ class WeatherTestController extends Controller
         $city = $request->query('city', 'Dijon');
         $currentWeather = null;
         $forecast = null;
+        $coordinates= null;
         $error = null;
 
         if ($request->has('city')) {
             $currentWeather = $weatherService->getCurrentWeather($city);
             $forecast = $weatherService->getWeatherForecast($city);
+            $coordinates = $weatherService->getCoordinatesCity($city);
 
             if (!$currentWeather && !$forecast) {
                 $error = "Unable to retrieve weather data for '{$city}'. Please check the city name or API key.";
@@ -31,6 +33,7 @@ class WeatherTestController extends Controller
             'city' => $city,
             'currentWeather' => $currentWeather,
             'forecast' => $forecast,
+            'coordinates'=> $coordinates,
             'error' => $error,
         ]);
     }

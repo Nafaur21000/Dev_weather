@@ -3,6 +3,8 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\WeatherTestController;
+use App\Http\Controllers\PlaceController;
+
 
 Route::get('/', function () {
     return view('home');
@@ -22,4 +24,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/weather-test', [WeatherTestController::class, 'index'])->name('weather.test');
 });
 
+
+Route::middleware('auth')->group(function () {
+    Route::post('/places', [PlaceController::class, 'store'])->name('places.store');
+    Route::delete('/places/{place}', [PlaceController::class, 'destroy'])->name('places.destroy');
+});
+
 require __DIR__.'/auth.php';
+
+
