@@ -9,12 +9,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('place_user', function (Blueprint $table) {
-            $table->foreignId('place_id')->constrained('places')->cascadeOnDelete()->autoincrement();
+            $table->foreignId('place_id')->constrained('places')->cascadeOnDelete();
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
             $table->boolean('is_favorite')->default(false);
             $table->boolean('send_forecast')->default(false);
 
-            // Clé primaire composite
+            // Composite primary key
             $table->primary(['place_id', 'user_id']);
         });
     }
