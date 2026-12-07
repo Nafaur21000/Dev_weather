@@ -11,4 +11,5 @@ Route::get('/user', function (Request $request) {
 Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
     Route::get('/weather', [WeatherController::class, 'current'])->name('api.weather');
     Route::get('/forecast', [WeatherController::class, 'forecast'])->name('api.forecast');
+    Route::get('/coordinates', [WeatherController::class, 'coordinates'])->name('api.coordinates');
 });

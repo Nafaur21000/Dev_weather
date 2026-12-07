@@ -39,11 +39,7 @@ class OpenWeatherService
             return null;
         });
     }
-    /**
-     * Get 5-day weather forecast for a given city name.
-     *
 
-     */
     public function getWeatherForecast(string $city): ?array
     {
         $cleanCity = strtolower(trim($city));

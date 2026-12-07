@@ -27,7 +27,7 @@
                         placeholder="City name (e.g. Dijon, Paris, London)" 
                         required
                         class="border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 rounded-md shadow-sm w-72"
-                    />
+                    />*
                     <button type="submit" class="px-4 py-2 bg-indigo-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-500">
                         {{ ('Fetch Weather') }}
                     </button>
@@ -105,21 +105,21 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-6">
                         <div class="p-6 bg-white dark:bg-gray-800 rounded-lg shadow">
                             <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
-                                {{ __('Longitude') }}
+                                {{ ('Longitude') }}
                             </h3>
                             
                             <div>
-                            <span>{{ $coordinates['lon'] ?? '-'  }}°</span>
+                            <span class="text-lg font-bold text-gray-800 dark:text-gray-100">{{ $coordinates['lon'] ?? '-'  }}°</span>
                             </div>
                         </div>
 
                         <div class="p-6 bg-white dark:bg-gray-800 rounded-lg shadow">
                             <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
-                                {{ __('Latitude') }}
+                                {{ ('Latitude') }}
                             </h3>
                             
                             <div>
-                            <span>{{ $coordinates['lat'] ?? '-' }}°</span>
+                            <span class="text-lg font-bold text-gray-800 dark:text-gray-100">{{ $coordinates['lat'] ?? '-' }}°</span>
                             </div>
                         </div>
                     </div>

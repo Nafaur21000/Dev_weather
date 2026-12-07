@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\CoordinatesResource;
 use App\Http\Resources\CurrentWeatherResource;
 use App\Http\Resources\ForecastResource;
 use App\Services\OpenWeatherService;
@@ -45,5 +46,23 @@ class WeatherController extends Controller
         }
 
         return new ForecastResource($forecast);
+    }
+
+    /**
+     * Get the geographic coordinates of a place.
+     */
+    public function coordinates(Request $request, OpenWeatherService $weatherService): CoordinatesResource|JsonResponse
+    {
+        $validated = $request->validate([
+            'place' => ['required', 'string'],
+        ]);
+
+        $coordinates = $weatherService->getCoordinatesCity($validated['place']);
+
+        if (! $coordinates) {
+            return response()->json(['message' => 'Place not found.'], 404);
+        }
+
+        return new CoordinatesResource($coordinates);
     }
 }
