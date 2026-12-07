@@ -27,7 +27,7 @@
                         placeholder="City name (e.g. Dijon, Paris, London)" 
                         required
                         class="border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 rounded-md shadow-sm w-72"
-                    />*
+                    />
                     <button type="submit" class="px-4 py-2 bg-indigo-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-500">
                         {{ ('Fetch Weather') }}
                     </button>
@@ -61,6 +61,13 @@
                             <span class="text-2xl font-bold text-gray-800 dark:text-gray-100">{{ $currentWeather['main']['humidity'] ?? '-' }} %</span>
                         </div>
                     </div>
+
+                    {{-- Save this city in the user's list --}}
+                    <form method="POST" action="{{ route('places.store') }}">
+                        @csrf
+                        <input type="hidden" name="name" value="{{ $city }}">
+                        <x-primary-button>{{ __('Ajouter à mes villes') }}</x-primary-button>
+                    </form>
 
                 </div>
             @endif

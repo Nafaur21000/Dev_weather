@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ApiTokenController;
+use App\Http\Controllers\PlaceController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\WeatherTestController;
@@ -23,9 +24,14 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/weather-test', [WeatherTestController::class, 'index'])->name('weather.test');
+
+    // User's places
+    Route::get('/places', [PlaceController::class, 'index'])->name('places.index');
+    Route::post('/places', [PlaceController::class, 'store'])->name('places.store');
+    Route::delete('/places/{place}', [PlaceController::class, 'destroy'])->name('places.destroy');
+    Route::patch('/places/{place}/favorite', [PlaceController::class, 'favorite'])->name('places.favorite');
+    Route::patch('/places/{place}/forecast', [PlaceController::class, 'toggleForecast'])->name('places.forecast');
 });
 
 
 require __DIR__.'/auth.php';
-
-

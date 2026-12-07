@@ -21,6 +21,12 @@
                         {{ __('Weather test') }}
                     </x-nav-link>
                 </div>
+                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                    <x-nav-link :href="route('places.index')" :active="request()->routeIs('places.*')">
+                        {{ __('Mes villes') }}
+                    </x-nav-link>
+                </div>
+                 
                         
 
             </div>
@@ -78,6 +84,16 @@
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
         </div>
+        <div class="pt-2 pb-3 space-y-1">
+            <x-responsive-nav-link :href="route('weather.test')" :active="request()->routeIs('weather.test')">
+                {{ __('Weather test') }}
+            </x-responsive-nav-link>
+        </div>
+        <div class="pt-2 pb-3 space-y-1">
+            <x-responsive-nav-link :href="route('places.index')" :active="request()->routeIs('places.*')">
+                {{ __('Mes villes') }}
+            </x-responsive-nav-link>
+        </div>  
 
         <!-- Responsive Settings Options -->
         <div class="pt-4 pb-1 border-t border-gray-200 dark:border-gray-600">
